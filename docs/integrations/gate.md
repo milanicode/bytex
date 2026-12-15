@@ -58,6 +58,7 @@ The venue splits its derivatives by settlement currency in the path. Measured:
 `productType` is `Spot`, `Futures` or `Delivery`, and `Spot` when it is not
 given. `bytex venues` prints all three families with the setting that selects
 each.
+Paper node `examples/configs/sandbox-gate-ema-cross.json`: `productType` is the lowercase string `spot`, market `bx-market:v2/GATE/BTC_USDT`, sandbox execution only, balances `100000 USDT` and `1 BTC`.
 
 Credentials: `GATE_API_KEY` and `GATE_API_SECRET`. **A Gate key has two parts
 and no more** - there is no passphrase and no key version, unlike the three

@@ -56,6 +56,7 @@ The family is selected by `productType` on the client configuration, and a **mar
 (`crossed` by default, or `isolated`) is also configuration rather than a per-order
 choice — because this venue makes `marginMode` a required field on every derivative
 order. A client that did not know it could not place one at all.
+Paper node `examples/configs/sandbox-bitget-ema-cross.json`: `productType` `spot`, market `bx-market:v2/BITGET/BTCUSDT`, sandbox execution only, balances `100000 USDT` and `1 BTC`.
 
 ## Hosts
 

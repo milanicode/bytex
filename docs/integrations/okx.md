@@ -45,6 +45,7 @@ Three key parts, all required:
 The family is selected by `instrumentType` on the client configuration — `spot`, `swap`
 or `futures`. Nothing in the address distinguishes them, which is why the declaration
 carries the selector and a host reads it rather than inferring a market from a symbol.
+Paper node `examples/configs/sandbox-okx-ema-cross.json`: selector `instrumentType` `spot`, market `bx-market:v2/OKX/BTC-USDT`, sandbox execution only, balances `100000 USDT` and `1 BTC`.
 
 Two details of the signing are unlike every other venue here, and both are named
 constants in the adapter rather than inline strings:

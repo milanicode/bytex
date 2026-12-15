@@ -42,6 +42,7 @@ every account read, so the account is netting and there is no position id.
     "leverage": null, "crossMargin": true,
     "instrumentProvider": { "loadIds": ["bx-market:v2/HYPERLIQUID/BTC-PERP"] }
 } }
+Paper node `examples/configs/sandbox-hyperliquid-ema-cross.json`: market `bx-market:v2/HYPERLIQUID/BTC-PERP`, sandbox margin account with `100000 USDC` only, no private key and no account address.
 ```
 
 Credentials: `HYPERLIQUID_PRIVATE_KEY`, and optionally

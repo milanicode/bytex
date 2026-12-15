@@ -99,6 +99,7 @@ says so rather than claiming a key is safe that nothing checked.
 
 Use the sandbox execution client with either Kraken data client for paper
 trading.
+Paper node `examples/configs/sandbox-kraken-ema-cross.json`: `productType` `spot`, market `bx-market:v2/KRAKEN/BTC-USD`, sandbox execution only, balances `100000 USD` and `1 BTC`.
 
 ## Spot
 

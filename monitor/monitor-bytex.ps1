@@ -56,7 +56,21 @@ function Get-Issues {
 
 # Linha de base: tudo que ja existe agora nao dispara alerta
 $seen = @{}
-foreach ($i in Get-Issues) { $seen[[int]$i.number] = $true }
+# Excecao: issue oficial da equipe ainda sem dono (pode ter saido com o PC desligado) entra na fila
+function Is-Team($i) { ($MaintainerRoles -contains $i.author_association) -or ($i.user.login -match '(?i)bytex') }
+foreach ($i in Get-Issues) {
+  $labelsB = ($i.labels | ForEach-Object { $_.name }) -join ', '
+  $pending = (Is-Team $i) -and ("$($i.title) $labelsB $($i.body)" -match $Pattern) -and (@($i.assignees).Count -eq 0)
+  if (-not $pending) { $seen[[int]$i.number] = $true }
+}
+
+function Already-Claimed($n) {
+  try {
+    $c = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/issues/$n/comments?per_page=100" -Headers $headers
+    return @($c | Where-Object { $_.user.login -eq $Me }).Count -gt 0
+  } catch { return $false }
+}
+$Me = (Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $headers).login
 Log "Monitor iniciado. $($seen.Count) issues abertas ja conhecidas. Padrao: '$Pattern'. Intervalo: ${IntervalSeconds}s. AutoClaim: $AutoClaim"
 
 # Teste do canal de sinal (confirma que o Claude recebe o aviso)
@@ -84,7 +98,7 @@ while ($true) {
     $labels = ($i.labels | ForEach-Object { $_.name }) -join ', '
     Log "Nova issue #${n}: $($i.title) [$labels] por $($i.user.login) ($($i.author_association))"
 
-    $isTeam = ($MaintainerRoles -contains $i.author_association) -or ($i.user.login -match '(?i)bytex')
+    $isTeam = Is-Team $i
     $isMatch = "$($i.title) $labels $($i.body)" -match $Pattern
     if (-not $isTeam -and -not $isMatch) { continue }   # bug reports de participantes: ignora
 
@@ -98,6 +112,7 @@ while ($true) {
 
     # Uma vaga por trilha ("One person may claim one issue"): 1 indicador e 1 sandbox
     $track = if ("$($i.title)" -match '(?i)sandbox') { 'sandbox' } else { 'indicator' }
+    if (Already-Claimed $n) { $claimed[$track] = $true; Log "Ja havia pedido na #$n; nao comenta de novo." }
     $doClaim = $AutoClaim -and -not $claimed[$track]
     if ($doClaim) { $claimed[$track] = $true }
 

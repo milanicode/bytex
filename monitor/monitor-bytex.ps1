@@ -12,7 +12,7 @@
 param(
   [int]$IntervalSeconds = 15,                  # intervalo entre checagens
   [string]$Pattern = '\bsandbox\b',           # regex (palavra inteira) no titulo/labels/corpo da issue nova
-  [string[]]$MaintainerRoles = @('OWNER','MEMBER','COLLABORATOR'),  # so issues abertas pela equipe da Bytex disparam
+  [string[]]$MaintainerRoles = @('OWNER','MEMBER','COLLABORATOR'),  # AutoClaim so em issue da equipe da Bytex
   [string]$NtfyTopic = '',                     # opcional: topico do app ntfy para push no celular
   [switch]$AutoClaim,                          # se ligado, comenta o pedido de atribuicao na issue
   [string]$ClaimText = "Hi! I'd like to work on this one. Could you please assign it to me? Thanks!",
@@ -83,15 +83,15 @@ while ($true) {
     $labels = ($i.labels | ForEach-Object { $_.name }) -join ', '
     Log "Nova issue #${n}: $($i.title) [$labels] por $($i.user.login) ($($i.author_association))"
 
-    # Issues de participantes (bug reports etc.) nunca disparam: so as da equipe da Bytex
-    if ($MaintainerRoles -notcontains $i.author_association) { continue }
+    $isTeam = ($MaintainerRoles -contains $i.author_association) -or ($i.user.login -match '(?i)bytex')
+    $isMatch = "$($i.title) $labels $($i.body)" -match $Pattern
+    if (-not $isTeam -and -not $isMatch) { continue }   # bug reports de participantes: ignora
 
-    $text = "$($i.title) $labels $($i.body)"
-    $isMatch = $text -match $Pattern
-    if (-not $isMatch) {
-      # Issue nova da equipe sem o padrao: so avisa o Claude, sem pedir atribuicao
-      Log ">>> Issue da equipe (sem padrao): #$n  $($i.html_url)"
-      try { Comment $SignalRepo $SignalPr "ISSUE DA EQUIPE #$n (sem o padrao, sem AutoClaim)`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))" } catch { Log "Falha ao sinalizar: $($_.Exception.Message)" }
+    if (-not ($isTeam -and $isMatch)) {
+      # So um dos criterios: avisa o Claude para avaliar, sem pedir atribuicao
+      $why = if ($isTeam) { 'issue da equipe sem o padrao' } else { 'padrao em issue de participante' }
+      Log ">>> Para avaliar ($why): #$n  $($i.html_url)"
+      try { Comment $SignalRepo $SignalPr "PARA AVALIAR #$n ($why, sem AutoClaim)`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))" } catch { Log "Falha ao sinalizar: $($_.Exception.Message)" }
       continue
     }
 

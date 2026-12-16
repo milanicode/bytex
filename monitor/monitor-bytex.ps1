@@ -78,6 +78,16 @@ try { Comment $SignalRepo $SignalPr "Monitor iniciado em $(Get-Date -Format 'yyy
 catch { Log "Falha ao comentar no PR de sinal: $($_.Exception.Message)" }
 
 $claimed = @{ sandbox = $false; indicator = $false }
+# Lembra pedidos feitos antes de um reinicio: confere as issues oficiais (abertas e fechadas) em que ja comentamos
+try {
+  $all = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/issues?state=all&creator=&per_page=100" -Headers $headers
+  foreach ($o in @($all | Where-Object { -not $_.pull_request -and (Is-Team $_) })) {
+    $lb = ($o.labels | ForEach-Object { $_.name }) -join ', '
+    if ("$($o.title) $lb $($o.body)" -notmatch $Pattern) { continue }
+    $t = if ("$($o.title)" -match '(?i)sandbox') { 'sandbox' } else { 'indicator' }
+    if (-not $claimed[$t] -and (Already-Claimed ([int]$o.number))) { $claimed[$t] = $true; Log "Pedido anterior encontrado na #$($o.number) (trilha $t)." }
+  }
+} catch { Log "Nao consegui conferir pedidos anteriores: $($_.Exception.Message)" }
 $errors = 0
 while ($true) {
   Start-Sleep -Seconds $IntervalSeconds

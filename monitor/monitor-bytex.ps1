@@ -11,7 +11,7 @@
 #>
 param(
   [int]$IntervalSeconds = 15,                  # intervalo entre checagens
-  [string]$Pattern = '\bsandbox\b',           # regex (palavra inteira) no titulo/labels/corpo da issue nova
+  [string]$Pattern = '\bsandbox\b|Bytex\.Indicators|good first issue',  # issues oficiais: sandbox ou indicador
   [string[]]$MaintainerRoles = @('OWNER','MEMBER','COLLABORATOR'),  # AutoClaim so em issue da equipe da Bytex
   [string]$NtfyTopic = '',                     # opcional: topico do app ntfy para push no celular
   [switch]$AutoClaim,                          # se ligado, comenta o pedido de atribuicao na issue
@@ -63,6 +63,7 @@ Log "Monitor iniciado. $($seen.Count) issues abertas ja conhecidas. Padrao: '$Pa
 try { Comment $SignalRepo $SignalPr "Monitor iniciado em $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Padrao: '$Pattern'. (teste do canal, nenhuma acao necessaria)"; Log 'Teste do canal de sinal enviado.' }
 catch { Log "Falha ao comentar no PR de sinal: $($_.Exception.Message)" }
 
+$claimed = @{ sandbox = $false; indicator = $false }
 $errors = 0
 while ($true) {
   Start-Sleep -Seconds $IntervalSeconds
@@ -95,17 +96,22 @@ while ($true) {
       continue
     }
 
-    Log ">>> ISSUE DE INTERESSE: #$n  $($i.html_url)"
+    # Uma vaga por trilha ("One person may claim one issue"): 1 indicador e 1 sandbox
+    $track = if ("$($i.title)" -match '(?i)sandbox') { 'sandbox' } else { 'indicator' }
+    $doClaim = $AutoClaim -and -not $claimed[$track]
+    if ($doClaim) { $claimed[$track] = $true }
+
+    Log ">>> ISSUE DE INTERESSE ($track): #$n  $($i.html_url)"
     1..5 | ForEach-Object { [console]::Beep(1200, 400) }
 
-    if ($AutoClaim) {
+    if ($doClaim) {
       try { Comment $Repo $n $ClaimText; Log "Pedido de atribuicao comentado na #$n." }
       catch { Log "Falha ao comentar na #${n}: $($_.Exception.Message)" }
     }
 
     Push "Issue #${n}: $($i.title) $($i.html_url)"
 
-    $signal = "ISSUE OUT #$n`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))`nAutoClaim: $AutoClaim"
+    $signal = "ISSUE OUT #$n`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))`nTrilha: $track`nPedido de atribuicao feito: $doClaim"
     try { Comment $SignalRepo $SignalPr $signal; Log 'Claude sinalizado no PR de sinal.' }
     catch { Log "Falha ao sinalizar o Claude: $($_.Exception.Message)" }
   }

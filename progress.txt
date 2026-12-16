@@ -1,0 +1,13 @@
+=== 1-build 01:34:03
+1-build EXIT 0
+=== 2-backtest 01:36:10
+2-backtest EXIT 0
+=== 3-live 01:36:17
+3-live EXIT 0
+=== 4-catalog 01:43:44
+4-catalog EXIT 0
+=== 5-validate 01:43:56
+5-validate EXIT 0
+=== 6-strat 01:44:13
+6-strat EXIT 0
+DONE

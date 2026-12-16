@@ -1,0 +1,2 @@
+Wrote bx-market:v2/SIM/BTCUSDT and 5000 bars of bx-candle:v2/SIM/BTCUSDT/minute/1/last/provider to /workspaces/strat/catalog
+EXIT 0 12s

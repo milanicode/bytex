@@ -1,0 +1,3 @@
+INFO CONTEXT_SKIPPED: Instrument and data checks were skipped: no catalog or cache was supplied.
+Close-location hold: valid (0 warnings)
+EXIT 0 17s

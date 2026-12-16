@@ -1,0 +1,95 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Bytex.Core -> /workspaces/bytex/src/Bytex.Core/bin/Debug/net10.0/Bytex.Core.dll
+  Bytex.Data -> /workspaces/bytex/src/Bytex.Data/bin/Debug/net10.0/Bytex.Data.dll
+  Bytex.Backtest -> /workspaces/bytex/src/Bytex.Backtest/bin/Debug/net10.0/Bytex.Backtest.dll
+  Bytex.Live -> /workspaces/bytex/src/Bytex.Live/bin/Debug/net10.0/Bytex.Live.dll
+  Bytex.Adapters.Databento -> /workspaces/bytex/src/Bytex.Adapters.Databento/bin/Debug/net10.0/Bytex.Adapters.Databento.dll
+  Bytex.Adapters.Bybit -> /workspaces/bytex/src/Bytex.Adapters.Bybit/bin/Debug/net10.0/Bytex.Adapters.Bybit.dll
+  Bytex.Adapters.Gate -> /workspaces/bytex/src/Bytex.Adapters.Gate/bin/Debug/net10.0/Bytex.Adapters.Gate.dll
+  Bytex.Adapters.Okx -> /workspaces/bytex/src/Bytex.Adapters.Okx/bin/Debug/net10.0/Bytex.Adapters.Okx.dll
+  Bytex.Adapters.Hyperliquid -> /workspaces/bytex/src/Bytex.Adapters.Hyperliquid/bin/Debug/net10.0/Bytex.Adapters.Hyperliquid.dll
+  Bytex.Adapters.Kucoin -> /workspaces/bytex/src/Bytex.Adapters.Kucoin/bin/Debug/net10.0/Bytex.Adapters.Kucoin.dll
+  Bytex.Adapters.Kraken -> /workspaces/bytex/src/Bytex.Adapters.Kraken/bin/Debug/net10.0/Bytex.Adapters.Kraken.dll
+  Bytex.Adapters.Tardis -> /workspaces/bytex/src/Bytex.Adapters.Tardis/bin/Debug/net10.0/Bytex.Adapters.Tardis.dll
+  Bytex.Adapters.Bitget -> /workspaces/bytex/src/Bytex.Adapters.Bitget/bin/Debug/net10.0/Bytex.Adapters.Bitget.dll
+  Bytex.Adapters.Binance -> /workspaces/bytex/src/Bytex.Adapters.Binance/bin/Debug/net10.0/Bytex.Adapters.Binance.dll
+  Bytex.Adapters.Tests -> /workspaces/bytex/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll
+Test run for /workspaces/bytex/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v3.1.3+b1b99bdeb3 (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.62]   Discovering: Bytex.Adapters.Tests
+[xUnit.net 00:00:02.05]   Discovered:  Bytex.Adapters.Tests
+[xUnit.net 00:00:02.29]   Starting:    Bytex.Adapters.Tests
+  Passed Bytex.Adapters.Tests.Kucoin.KucoinFuturesTests.A_contract_with_a_delivery_date_is_not_published_as_a_perpetual [403 ms]
+  Passed Bytex.Adapters.Tests.Gate.GateVenueTests.A_delivery_refusal_that_names_its_reason_detail_is_still_read [405 ms]
+  Passed Bytex.Adapters.Tests.Tardis.TardisDataClientTests.Live_subscriptions_are_refused_because_tardis_is_historical_only [51 ms]
+  Passed Bytex.Adapters.Tests.Tardis.TardisDataClientTests.A_live_subscription_is_refused_outright_so_there_is_never_one_to_undo [31 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "order/cloid", packed: "83a474797065a56f72646572a66f72646572739187a16105a1"···) [24 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "order/asset-233", packed: "83a474797065a56f72646572a66f72646572739186a161cce9"···) [2 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "cancel", packed: "82a474797065a663616e63656ca763616e63656c739182a161"···) [1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "cancelByCloid", packed: "82a474797065ad63616e63656c4279436c6f6964a763616e63"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "order", packed: "83a474797065a56f72646572a66f72646572739186a16100a1"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "updateLeverage/cross", packed: "84a474797065ae7570646174654c65766572616765a5617373"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "updateLeverage/isolated", packed: "84a474797065ae7570646174654c65766572616765a5617373"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "order/trigger", packed: "83a474797065a56f72646572a66f72646572739186a16100a1"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "modify", packed: "83a474797065a66d6f64696679a36f6964ce075bcd15a56f72"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.Every_action_packs_to_the_bytes_the_live_venue_recovered_from(name: "cancel/large-oid", packed: "82a474797065a663616e63656ca763616e63656c739182a161"···) [< 1 ms]
+  Passed Bytex.Adapters.Tests.Hyperliquid.HyperliquidSigningTests.The_digest_is_the_one_the_live_venue_recovered_a_signer_from [12 ms]
+  Passed Bytex.Adapters.Tests.Bybit.BybitInverseAndOptionTests.An_options_quotes_are_subscribed_on_the_tickers_topic_because_orderbook_1_delivers_nothing [376 ms]
+  Passed Bytex.Adapters.Tests.Gate.GateHistoryTests.A_delivery_row_reads_the_same_way_without_the_two_fields_it_lacks [123 ms]
+  Passed Bytex.Adapters.Tests.Bybit.BybitVenueAndInstrumentTests.A_dated_linear_contract_is_a_future_with_launch_and_delivery_times [37 ms]
+  Passed Bytex.Adapters.Tests.Gate.GateDataClientTests.A_delivery_candle_closes_on_the_arrival_of_the_next_one [151 ms]
+  Passed Bytex.Adapters.Tests.Okx.OkxDataClientTests.A_keep_alive_answer_is_the_bare_word_pong_and_is_not_parsed_as_json [2 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-spot", venue: "BINANCE") [2 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-futures", venue: "GATE") [2 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-futures", venue: "KRAKEN") [112 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-spot", venue: "KRAKEN") [100 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-futures", venue: "KUCOIN") [438 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-usdt", venue: "BITGET") [1 m 34 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-swap", venue: "OKX") [23 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-spot", venue: "GATE") [3 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-usdm", venue: "BINANCE") [332 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-spot", venue: "OKX") [358 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-spot", venue: "BITGET") [367 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-coinm", venue: "BINANCE") [982 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-spot", venue: "BYBIT") [236 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-linear", venue: "BYBIT") [16 s]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-spot", venue: "KUCOIN") [380 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "hyperliquid", venue: "HYPERLIQUID") [475 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-inverse", venue: "BYBIT") [532 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bitget-usdt") [1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bybit-linear") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "gate-futures") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "hyperliquid") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "kucoin-futures") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "okx-swap") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "gate-futures") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bybit-linear") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "hyperliquid") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "okx-swap") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bitget-usdt") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "kucoin-futures") [< 1 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "okx-swap") [24 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kraken-spot") [179 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "hyperliquid") [693 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "binance-spot") [1 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bybit-linear") [14 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "gate-futures") [2 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bitget-usdt") [1 m 37 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kucoin-spot") [579 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "hyperliquid") [665 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "binance-spot") [1 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kraken-spot") [75 ms]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "okx-swap") [23 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bybit-linear") [15 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "gate-futures") [2 s]
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kucoin-spot") [616 ms]
+[xUnit.net 00:07:16.05]   Finished:    Bytex.Adapters.Tests
+  Passed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bitget-usdt") [1 m 37 s]
+
+Test Run Successful.
+Total tests: 65
+     Passed: 65
+ Total time: 7.2928 Minutes
+EXIT 0 446s

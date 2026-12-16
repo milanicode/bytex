@@ -1,0 +1,102 @@
+<#
+  Monitor de issues da Bytex (BYTEX-TRADE/bytex)
+  Roda no PC do Renan, sem IA e sem gastar tokens.
+
+  Uso (PowerShell):
+    powershell -ExecutionPolicy Bypass -File .\monitor-bytex.ps1
+    powershell -ExecutionPolicy Bypass -File .\monitor-bytex.ps1 -NtfyTopic meu-topico-secreto
+    powershell -ExecutionPolicy Bypass -File .\monitor-bytex.ps1 -AutoClaim
+
+  Requisito: GitHub CLI (gh) instalado e logado (gh auth login).
+#>
+param(
+  [int]$IntervalSeconds = 15,                  # intervalo entre checagens
+  [string]$Pattern = 'sandbox',                # regex procurada no titulo/labels da issue nova
+  [string]$NtfyTopic = '',                     # opcional: topico do app ntfy para push no celular
+  [switch]$AutoClaim,                          # se ligado, comenta o pedido de atribuicao na issue
+  [string]$ClaimText = "Hi! I'd like to work on this one. Could you please assign it to me? Thanks!",
+  [string]$Repo = 'BYTEX-TRADE/bytex',
+  [string]$SignalRepo = 'milanicode/bytex',    # PR de sinal que acorda o Claude
+  [int]$SignalPr = 1
+)
+
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$token = (& gh auth token 2>$null)
+if (-not $token) { Write-Host 'gh nao esta logado. Rode: gh auth login' -ForegroundColor Red; exit 1 }
+$headers = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json'; 'User-Agent' = 'issue-monitor' }
+$logFile = Join-Path $PSScriptRoot 'monitor-bytex.log'
+
+function Log($msg) {
+  $line = "{0:yyyy-MM-dd HH:mm:ss}  {1}" -f (Get-Date), $msg
+  Write-Host $line
+  Add-Content -Path $logFile -Value $line
+}
+
+function Comment($repo, $number, $body) {
+  $json = @{ body = $body } | ConvertTo-Json
+  Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$repo/issues/$number/comments" `
+    -Headers $headers -Body ([Text.Encoding]::UTF8.GetBytes($json)) -ContentType 'application/json' | Out-Null
+}
+
+function Push($msg) {
+  if ($NtfyTopic) {
+    try { Invoke-RestMethod -Method Post -Uri "https://ntfy.sh/$NtfyTopic" -Body ([Text.Encoding]::UTF8.GetBytes($msg)) -Headers @{ Priority = 'urgent'; Title = 'ISSUE OUT - Bytex' } | Out-Null }
+    catch { Log "falha no push ntfy: $($_.Exception.Message)" }
+  }
+}
+
+function Get-Issues {
+  $url = "https://api.github.com/repos/$Repo/issues?state=open&sort=created&direction=desc&per_page=30"
+  $items = Invoke-RestMethod -Uri $url -Headers $headers
+  return @($items | Where-Object { -not $_.pull_request })
+}
+
+# Linha de base: tudo que ja existe agora nao dispara alerta
+$seen = @{}
+foreach ($i in Get-Issues) { $seen[[int]$i.number] = $true }
+Log "Monitor iniciado. $($seen.Count) issues abertas ja conhecidas. Padrao: '$Pattern'. Intervalo: ${IntervalSeconds}s. AutoClaim: $AutoClaim"
+
+# Teste do canal de sinal (confirma que o Claude recebe o aviso)
+try { Comment $SignalRepo $SignalPr "Monitor iniciado em $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Padrao: '$Pattern'. (teste do canal, nenhuma acao necessaria)"; Log 'Teste do canal de sinal enviado.' }
+catch { Log "Falha ao comentar no PR de sinal: $($_.Exception.Message)" }
+
+$errors = 0
+while ($true) {
+  Start-Sleep -Seconds $IntervalSeconds
+  try {
+    $issues = Get-Issues
+    $errors = 0
+  } catch {
+    $errors++
+    Log "erro na consulta ($errors): $($_.Exception.Message)"
+    if ($errors -ge 5) { Start-Sleep -Seconds 120 }
+    continue
+  }
+
+  foreach ($i in $issues) {
+    $n = [int]$i.number
+    if ($seen.ContainsKey($n)) { continue }
+    $seen[$n] = $true
+    $labels = ($i.labels | ForEach-Object { $_.name }) -join ', '
+    Log "Nova issue #${n}: $($i.title) [$labels] por $($i.user.login)"
+
+    $text = "$($i.title) $labels"
+    if ($text -notmatch $Pattern) { continue }
+
+    Log ">>> ISSUE DE INTERESSE: #$n  $($i.html_url)"
+    1..5 | ForEach-Object { [console]::Beep(1200, 400) }
+
+    if ($AutoClaim) {
+      try { Comment $Repo $n $ClaimText; Log "Pedido de atribuicao comentado na #$n." }
+      catch { Log "Falha ao comentar na #${n}: $($_.Exception.Message)" }
+    }
+
+    Push "Issue #${n}: $($i.title) $($i.html_url)"
+
+    $signal = "ISSUE OUT #$n`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login)`nAutoClaim: $AutoClaim"
+    try { Comment $SignalRepo $SignalPr $signal; Log 'Claude sinalizado no PR de sinal.' }
+    catch { Log "Falha ao sinalizar o Claude: $($_.Exception.Message)" }
+  }
+}

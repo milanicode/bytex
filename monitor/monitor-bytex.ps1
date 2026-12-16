@@ -11,7 +11,8 @@
 #>
 param(
   [int]$IntervalSeconds = 15,                  # intervalo entre checagens
-  [string]$Pattern = 'sandbox',                # regex procurada no titulo/labels da issue nova
+  [string]$Pattern = '\bsandbox\b',           # regex (palavra inteira) no titulo/labels/corpo da issue nova
+  [string[]]$MaintainerRoles = @('OWNER','MEMBER','COLLABORATOR'),  # so issues abertas pela equipe da Bytex disparam
   [string]$NtfyTopic = '',                     # opcional: topico do app ntfy para push no celular
   [switch]$AutoClaim,                          # se ligado, comenta o pedido de atribuicao na issue
   [string]$ClaimText = "Hi! I'd like to work on this one. Could you please assign it to me? Thanks!",
@@ -80,10 +81,19 @@ while ($true) {
     if ($seen.ContainsKey($n)) { continue }
     $seen[$n] = $true
     $labels = ($i.labels | ForEach-Object { $_.name }) -join ', '
-    Log "Nova issue #${n}: $($i.title) [$labels] por $($i.user.login)"
+    Log "Nova issue #${n}: $($i.title) [$labels] por $($i.user.login) ($($i.author_association))"
 
-    $text = "$($i.title) $labels"
-    if ($text -notmatch $Pattern) { continue }
+    # Issues de participantes (bug reports etc.) nunca disparam: so as da equipe da Bytex
+    if ($MaintainerRoles -notcontains $i.author_association) { continue }
+
+    $text = "$($i.title) $labels $($i.body)"
+    $isMatch = $text -match $Pattern
+    if (-not $isMatch) {
+      # Issue nova da equipe sem o padrao: so avisa o Claude, sem pedir atribuicao
+      Log ">>> Issue da equipe (sem padrao): #$n  $($i.html_url)"
+      try { Comment $SignalRepo $SignalPr "ISSUE DA EQUIPE #$n (sem o padrao, sem AutoClaim)`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))" } catch { Log "Falha ao sinalizar: $($_.Exception.Message)" }
+      continue
+    }
 
     Log ">>> ISSUE DE INTERESSE: #$n  $($i.html_url)"
     1..5 | ForEach-Object { [console]::Beep(1200, 400) }
@@ -95,7 +105,7 @@ while ($true) {
 
     Push "Issue #${n}: $($i.title) $($i.html_url)"
 
-    $signal = "ISSUE OUT #$n`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login)`nAutoClaim: $AutoClaim"
+    $signal = "ISSUE OUT #$n`n`n**$($i.title)**`n$($i.html_url)`n`nLabels: $labels`nAutor: $($i.user.login) ($($i.author_association))`nAutoClaim: $AutoClaim"
     try { Comment $SignalRepo $SignalPr $signal; Log 'Claude sinalizado no PR de sinal.' }
     catch { Log "Falha ao sinalizar o Claude: $($_.Exception.Message)" }
   }

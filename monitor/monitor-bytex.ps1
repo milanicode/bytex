@@ -94,6 +94,8 @@ while ($true) {
   try {
     $issues = Get-Issues
     $errors = 0
+    # Linha de checagem so na janela (nao vai para o log, para nao crescer)
+    Write-Host ("{0:HH:mm:ss}  checagem ok ({1} issues abertas recentes)" -f (Get-Date), $issues.Count) -ForegroundColor DarkGray
   } catch {
     $errors++
     Log "erro na consulta ($errors): $($_.Exception.Message)"
